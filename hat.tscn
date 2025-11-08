@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3 uid="uid://cnupe0nrdyymr"]
+
+[ext_resource type="Script" uid="uid://b3so4crgnm3q2" path="res://hat.gd" id="1_tcvvx"]
+[ext_resource type="Texture2D" uid="uid://chaylrwfjdo5h" path="res://Animals Hat.png" id="2_pkhb4"]
+[ext_resource type="Script" uid="uid://clj1d80ts0je5" path="res://collection_area.gd" id="3_pkhb4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i37i2"]
+size = Vector2(16, 11)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_76kgg"]
+size = Vector2(16, 3)
+
+[node name="Hat" type="CharacterBody2D"]
+collision_layer = 2
+script = ExtResource("1_tcvvx")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_pkhb4")
+hframes = 2
+vframes = 2
+frame = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 2.5)
+shape = SubResource("RectangleShape2D_i37i2")
+
+[node name="CollectionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("3_pkhb4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectionArea"]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_76kgg")
+debug_color = Color(0.9886449, 0, 0.30488893, 0.41960785)

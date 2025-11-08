@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://bb4vxm4t0y163"]
+
+[ext_resource type="Script" uid="uid://c480741s8qu28" path="res://rabbit.gd" id="1_msxim"]
+[ext_resource type="Texture2D" uid="uid://chaylrwfjdo5h" path="res://Animals Hat.png" id="2_bmu3n"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bsnlv"]
+radius = 8.0
+
+[node name="Rabbit" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_msxim")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_bmu3n")
+hframes = 2
+vframes = 2
+frame = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_bsnlv")

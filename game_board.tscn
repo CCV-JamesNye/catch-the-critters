@@ -1,0 +1,148 @@
+[gd_scene load_steps=9 format=3 uid="uid://bc5h02kxt8yoi"]
+
+[ext_resource type="Script" uid="uid://crbahm3faf3v8" path="res://game_board.gd" id="1_17g6i"]
+[ext_resource type="PackedScene" uid="uid://cnupe0nrdyymr" path="res://hat.tscn" id="1_i37i2"]
+[ext_resource type="Script" uid="uid://b82cklx34bm8h" path="res://missed_area.gd" id="4_xh13x"]
+[ext_resource type="Script" uid="uid://dddljuumc1tk6" path="res://spawner.gd" id="5_30eli"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_17g6i"]
+size = Vector2(162, 8)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_xh13x"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_30eli"]
+
+[sub_resource type="Curve2D" id="Curve2D_qxawf"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 8, -8, 0, 0, 0, 0, 152, -8)
+}
+point_count = 2
+
+[node name="GameBoard" type="Node2D"]
+script = ExtResource("1_17g6i")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.5598725, 0.037001744, 0.20236331, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control"]
+layout_mode = 1
+offset_right = 30.0
+offset_bottom = 7.0
+
+[node name="Collected Label" type="Label" parent="CanvasLayer/Control/HBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 4
+text = "Collected: "
+
+[node name="Collected Value" type="Label" parent="CanvasLayer/Control/HBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 4
+text = "12"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -30.0
+offset_bottom = 7.0
+grow_horizontal = 0
+
+[node name="Misses Label" type="Label" parent="CanvasLayer/Control/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_font_sizes/font_size = 4
+text = "Missed: "
+horizontal_alignment = 2
+
+[node name="Misses Value" type="Label" parent="CanvasLayer/Control/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 4
+text = "12"
+horizontal_alignment = 2
+
+[node name="GameOverLabel" type="Label" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -43.5
+offset_top = -11.5
+offset_right = 43.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Game Over"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -19.5
+offset_top = 14.5
+offset_right = 19.5
+offset_bottom = 39.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 12
+text = "Retry"
+
+[node name="Hat" parent="." instance=ExtResource("1_i37i2")]
+position = Vector2(88, 88)
+
+[node name="MissedArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("4_xh13x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MissedArea"]
+position = Vector2(79, 108)
+shape = SubResource("RectangleShape2D_17g6i")
+
+[node name="Left Edge" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Left Edge"]
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_xh13x")
+
+[node name="Right Edge" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Right Edge"]
+position = Vector2(160, 8)
+rotation = -1.5707964
+shape = SubResource("WorldBoundaryShape2D_30eli")
+
+[node name="Path2D" type="Path2D" parent="."]
+curve = SubResource("Curve2D_qxawf")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path2D"]
+position = Vector2(8, -8)
+script = ExtResource("5_30eli")
+
+[node name="Timer" type="Timer" parent="Path2D/PathFollow2D"]
+wait_time = 0.5
+autostart = true
